@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO (Search Console Optimisation) -->
+  <title>The Unsent Vault — A quiet room for things left unsaid.</title>
+  <meta name="description" content="The Unsent Vault is a space to write letters you never sent — to an old friend, a lost love, a version of yourself. Every letter posted here is anonymous and free. Because some words matter most when they're finally said, even if no one ever reads them.">
+  <meta name="keywords" content="unsent letters, anonymous letters online, letters I never sent, confession wall, write to someone anonymously">
+  <link rel="canonical" href="https://theunsentvault.netlify.app">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://theunsentvault.netlify.app">
+  <meta property="og:title" content="The Unsent Vault — A quiet room for things left unsaid.">
+  <meta property="og:description" content="Write anonymous letters you never sent — to an old friend, a lost love, or a version of yourself. Every letter posted is anonymous and free.">
+  <meta property="og:image" content="https://theunsentvault.netlify.app/assets/og-image.jpg">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://theunsentvault.netlify.app">
+  <meta property="twitter:title" content="The Unsent Vault — A quiet room for things left unsaid.">
+  <meta property="twitter:description" content="Write anonymous letters you never sent — to an old friend, a lost love, or a version of yourself. Every letter posted is anonymous and free.">
+  <meta property="twitter:image" content="https://theunsentvault.netlify.app/assets/og-image.jpg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital,wght@0,400;1,400&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+
+  <!-- Entrance Gateway Overlay (Autoplay Enabler) -->
+  <div id="entrance-gate" class="entrance-gate">
+    <div class="entrance-content">
+      <div class="entrance-candle" aria-hidden="true">
+        <svg class="candle-svg" viewBox="0 0 24 30" width="48" height="60" xmlns="http://www.w3.org/2000/svg">
+          <path class="candle-flame" d="M12,2 C10.5,5.5 10,8 12,10.5 C14,8 13.5,5.5 12,2 Z" fill="#e29b39"/>
+          <line x1="12" y1="10" x2="12" y2="13" stroke="#4a3525" stroke-width="1.5"/>
+          <rect x="9" y="13" width="6" height="15" rx="1" fill="#c3a37a"/>
+        </svg>
+      </div>
+      <h2 class="entrance-title">The Unsent Vault</h2>
+      <p class="entrance-tagline">A quiet room for things left unsaid.</p>
+      <button id="enter-vault-btn" class="wax-seal-submit-btn large-seal" aria-label="Enter the Vault">
+        <span class="wax-seal-letter">V</span>
+      </button>
+      <span class="entrance-hint">Press Seal to Enter & Listen</span>
+    </div>
+  </div>
+
+  <!-- Screen Edges Dark Vignette -->
+  <div class="vignette-overlay" aria-hidden="true"></div>
+
+  <!-- Noise Overlay (Paper Texture) -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Floating Dust Particles Container -->
+  <div id="dust-particles" class="dust-container" aria-hidden="true"></div>
+
+  <!-- Immersive Page Container -->
+  <div class="page-container">
+    
+    <!-- Top Header -->
+    <header class="desk-header">
+      <div class="brand">
+        <h1 class="desk-title">The Unsent Vault</h1>
+        <p class="desk-subtitle">A quiet room for things left unsaid.</p>
+      </div>
+      
+      <div class="header-controls">
+        <!-- Antique Wax Seal Ambient Toggle -->
+        <button id="ambient-toggle" class="wax-seal-toggle" aria-label="Toggle ambient background music">
+          <span class="seal-icon">🪶</span>
+          <span id="ambient-toggle-text" class="seal-text">Let the Music Play</span>
+        </button>
+        
+        <!-- Login Status Panel -->
+        <div id="auth-status-panel" class="auth-panel">
+          <button id="login-trigger-btn" class="btn-retro">Join the Vault</button>
+          <div id="user-badge" class="user-badge hidden">
+            <span>posting as <strong id="user-display-name"></strong></span>
+            <button id="logout-btn" class="btn-text">Leave Desk</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Interactive Wooden Desk Surface -->
+    <div class="desk-surface">
+      
+      <!-- Desk Decorative Accessories Wrapper -->
+      <div class="desk-decorations">
+        <!-- Flickering Candle Stand -->
+        <div class="candle-stand" aria-label="Dripping candle counter">
+          <div class="candle-glow" aria-hidden="true"></div>
+          <svg class="candle-svg" viewBox="0 0 24 30" width="36" height="45" xmlns="http://www.w3.org/2000/svg">
+            <path class="candle-flame" d="M12,2 C10.5,5.5 10,8 12,10.5 C14,8 13.5,5.5 12,2 Z" fill="#e29b39"/>
+            <line x1="12" y1="10" x2="12" y2="13" stroke="#4a3525" stroke-width="1.5"/>
+            <rect x="9" y="13" width="6" height="15" rx="1" fill="#c3a37a"/>
+            <path d="M9,17 Q10,19 10,20" stroke="#a38259" stroke-width="1" fill="none"/>
+          </svg>
+          <div class="candle-text">
+            <span id="candle-count" class="candle-number">0</span>
+            <span class="candle-label">candles burning</span>
+          </div>
+        </div>
+
+        <!-- Scroll Chest Destination (where scrolls fly) -->
+        <div class="vault-chest" id="vault-chest" aria-label="The Vault Chest" title="The Vault Chest containing all sealed scrolls">
+          <div class="chest-glow" aria-hidden="true"></div>
+          <svg class="chest-svg" viewBox="0 0 40 30" width="44" height="33" xmlns="http://www.w3.org/2000/svg">
+            <!-- Lid -->
+            <path class="chest-lid" d="M4,12 C4,6 10,2 20,2 C30,2 36,6 36,12 Z" fill="#5a3c25" stroke="#3b2413" stroke-width="1.5"/>
+            <!-- Body -->
+            <path class="chest-body" d="M4,12 L36,12 L34,28 L6,28 Z" fill="#422b19" stroke="#3b2413" stroke-width="1.5"/>
+            <!-- Gold Bands -->
+            <rect x="9" y="2" width="3" height="26" fill="#b8956a"/>
+            <rect x="28" y="2" width="3" height="26" fill="#b8956a"/>
+            <!-- Lock -->
+            <rect x="18" y="10" width="4" height="5" rx="1" fill="#b8956a" stroke="#3b2413" stroke-width="1"/>
+          </svg>
+          <div class="chest-label">Vault Chest</div>
+        </div>
+
+        <!-- Inkwell decorative detail -->
+        <div class="inkwell-stand" aria-hidden="true" title="Aged black inkwell">
+          <svg viewBox="0 0 30 30" width="36" height="36" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5,25 L25,25 L22,12 L8,12 Z" fill="#2d1d13" stroke="#3b2a1a" stroke-width="1.5"/>
+            <rect x="11" y="7" width="8" height="5" rx="1" fill="#1e130c"/>
+            <ellipse cx="15" cy="13" rx="5" ry="1.5" fill="#0d0603"/>
+          </svg>
+          <span class="inkwell-label">quill ink</span>
+        </div>
+      </div>
+
+      <!-- Immersive Tab Navigation -->
+      <nav class="desk-nav" role="tablist">
+        <button id="nav-read" class="nav-seal active" role="tab" aria-selected="true" aria-controls="view-read">
+          <span class="seal-letter">📜</span> Read Archive
+        </button>
+        <button id="nav-write" class="nav-seal" role="tab" aria-selected="false" aria-controls="view-write">
+          <span class="seal-letter">✍</span> Write Letter
+        </button>
+      </nav>
+
+      <!-- Immersive Desk Workspace Views -->
+      <div class="desk-workspace">
+        
+        <!-- View 1: Write Desk (Scroll) -->
+        <div id="view-write" class="workspace-view" role="tabpanel" aria-labelledby="nav-write">
+          <div class="scroll-container" id="writing-scroll">
+            <div class="scroll-roll-top" aria-hidden="true"></div>
+            
+            <div class="sheet-paper">
+              <h2 class="section-title">The Writing Scroll</h2>
+              
+
+              <form id="letter-form" autocomplete="off">
+                <div class="textarea-container">
+                  <label for="letter-body" class="sr-only">Your unsent letter</label>
+                  <textarea 
+                    id="letter-body" 
+                    placeholder="Write what you could never say... (like writing with a quill)" 
+                    required 
+                    maxlength="2000"
+                    aria-required="true"
+                  ></textarea>
+                  <div class="word-count" id="word-count">0 / 2000 characters</div>
+                </div>
+                
+                <div class="desk-signature-row">
+                  <div class="desk-signature">
+                    <label for="letter-author" class="sr-only">Your initials or signature</label>
+                    <input 
+                      type="text" 
+                      id="letter-author" 
+                      value="stranger" 
+                      maxlength="50"
+                    >
+                  </div>
+
+                  <!-- Wax Seal Submit Button -->
+                  <div class="submit-wrapper">
+                    <button type="submit" id="submit-btn" class="wax-seal-submit-btn" aria-label="Seal and send into the void">
+                      <span class="wax-seal-letter">V</span>
+                    </button>
+                    <span class="submit-hint">Press Seal to Send</span>
+                  </div>
+                </div>
+              </form>
+            </div>
+            
+            <div class="scroll-roll-bottom" aria-hidden="true"></div>
+            
+            <!-- Decorative antique metal seal stamp handle -->
+            <div id="stamp-tool" class="stamp-tool" aria-hidden="true">
+              <div class="stamp-metal-handle"></div>
+              <div class="stamp-wax-smoke"></div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- View 2: Read Desk (Wall) -->
+        <div id="view-read" class="workspace-view active" role="tabpanel" aria-labelledby="nav-read">
+          <div class="archive-container">
+            <div class="feed-header">
+              <h2 class="section-title">The Vault Archive</h2>
+              <div class="feed-filter-tabs">
+                <button id="tab-all" class="tab-btn active" aria-selected="true" role="tab">The Void</button>
+                <button id="tab-mine" class="tab-btn hidden" aria-selected="false" role="tab">My Letters</button>
+              </div>
+            </div>
+            
+            <!-- Letters Feed Container -->
+            <div id="letters-feed" class="letters-feed" role="feed" aria-busy="false">
+              <!-- Dynamically populated letters -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+    
+    <!-- Footer Section with Search Console About Copy -->
+    <footer class="desk-footer">
+      <section class="about-vault-section">
+        <p class="about-text">
+          The Unsent Vault is a space to write letters you never sent — to an old friend, a lost love, a version of yourself. Every letter posted here is anonymous and free. Because some words matter most when they're finally said, even if no one ever reads them.
+        </p>
+      </section>
+      <p class="copyright-notice">© The Unsent Vault. Hidden in the candlelit corners of the digital archive.</p>
+    </footer>
+
+  </div>
+
+  <!-- Login Modal Overlay -->
+  <div id="auth-modal" class="modal-overlay hidden" aria-hidden="true" role="dialog" aria-labelledby="modal-title">
+    <div class="modal-content">
+      <h3 id="modal-title" class="modal-header">Enter The Vault Desk</h3>
+      <p class="modal-description">Enter a username or signature key to view your letters across visits and open your private desk.</p>
+      
+      <form id="auth-form">
+        <div class="form-group">
+          <label for="auth-identifier">Signature Key / Username</label>
+          <input 
+            type="text" 
+            id="auth-identifier" 
+            placeholder="e.g., quill_writer" 
+            required 
+            minlength="3" 
+            maxlength="40"
+          >
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="auth-cancel-btn" class="btn-retro">Cancel</button>
+          <button type="submit" class="btn-retro active-btn">Enter</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification System -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Supabase Client JS Library CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- JavaScript Application -->
+  <script src="app.js?v=4"></script>
+</body>
+</html>

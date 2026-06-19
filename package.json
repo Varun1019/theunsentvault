@@ -1,0 +1,15 @@
+{
+  "name": "messages-website",
+  "version": "1.0.0",
+  "main": "app.js",
+  "scripts": {
+    "dev": "npx -y http-server -a :: -p 8080 -c-1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "netlify-cli": "^26.1.0"
+  }
+}
